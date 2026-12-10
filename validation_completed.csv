@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,All 24 records normalized; none dropped,24 of 24 records normalized cleanly; no missing values replaced,PASS,"asset_register.csv contains 3 assets, 24 total events"
+T02,Missing or empty input,"Empty record flagged and excluded, not silently filled",empty record flagged: missing or empty; record excluded from register,PASS,validation rule: event_id required; blank row produced flag
+T03,Constraint violation,Invalid decision value flagged and excluded,constraint violation flagged: outside documented values allow/deny/review; record excluded from register,PASS,"validation rule: decision in {allow, deny, review}; 'maybe' flagged"
